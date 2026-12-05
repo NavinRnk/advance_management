@@ -1,0 +1,251 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f6fa;
+    color: #222;
+}
+
+.app-container {
+    min-height: 100vh;
+}
+
+.app-header {
+    background-color: #ffffff;
+    padding: 22px 8%;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.app-header h1 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.app-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+.main-content {
+    width: 84%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.limit-card {
+    background-color: #263b80;
+    color: #ffffff;
+    padding: 28px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.card-label {
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+.limit-card h2 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.card-description {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* .limit-icon {
+    width: 55px;
+    height: 55px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+} */
+
+.content-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.content-card h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #263b80;
+}
+
+.form-group small {
+    color: #777;
+    margin-top: 7px;
+    font-size: 12px;
+}
+
+button {
+    background-color: #263b80;
+    color: #ffffff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1c2e68;
+}
+
+button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    max-width: 400px;
+}
+
+.error-message {
+    color: #b91c1c;
+    background-color: #fee2e2;
+}
+
+.success-message {
+    color: #166534;
+    background-color: #dcfce7;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 15px 12px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 14px;
+}
+
+th {
+    background-color: #f8f9fc;
+    color: #555;
+    font-weight: 600;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-badge.requested {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-badge.disbursed {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.status-badge.repaid {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-badge.repayment_failed {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.empty-message {
+    color: #777;
+    font-size: 14px;
+    padding: 20px 0;
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        padding: 20px;
+    }
+
+    .main-content {
+        width: 92%;
+        margin: 20px auto;
+    }
+
+    .limit-card {
+        padding: 22px;
+    }
+
+    .limit-card h2 {
+        font-size: 30px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+}
