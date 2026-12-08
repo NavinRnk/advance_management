@@ -127,7 +127,7 @@ function App() {
                                 id="amount"
                                 placeholder="Enter amount"
                                 value={amount}
-                                onChange={(event) => setAmount(event.target.value)}
+                                onChange={(e) => setAmount(e.target.value)}
                                 min="0.01"
                                 step="0.01"
                                 max={availableLimit}

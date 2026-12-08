@@ -39,12 +39,15 @@ const calculateAdvanceLimit = async (userId: number) => {
         order: [["deposit_date", "DESC"]]
     });
 
-    if (payrollDeposits.length === 0) {
-        return { availableLimit: 0, message: "Payroll deposits not found" };
-    }
+    if (payrollDeposits.length < 2) {
+    return {
+        availableLimit: 0,
+        message: "Minimum two payroll deposits required"
+    };
+}
 
     // Check whether payroll deposits follow a 14-day cycle
-    if (payrollDeposits.length >= 2) {
+    // if (payrollDeposits.length >= 2) {
 
         for (let i = 0; i < payrollDeposits.length - 1; i++) {
 
@@ -68,7 +71,7 @@ const calculateAdvanceLimit = async (userId: number) => {
                 };
             }
         }
-    }
+    // }
 
     const lastPayroll = payrollDeposits[0];
 
@@ -100,6 +103,11 @@ const calculateAdvanceLimit = async (userId: number) => {
     const earnedSoFar = payAmount * (daysSincePayday / 14);
 
     const availableLimit = Math.min(earnedSoFar * 0.5, 500);
+
+    console.log(payAmount,"Pay")
+    console.log(daysSincePayday,"daysSincePayday")
+    console.log(earnedSoFar,"earnedSoFar")
+    console.log(availableLimit,"availableLimit")
 
     return {
         availableLimit: Number(availableLimit.toFixed(2)),
@@ -133,13 +141,15 @@ export const getAdvanceLimit = async (
             return;
         }
 
-        res.status(200).json(result);
+         res.status(200).json(result);
+         return
     } catch (error) {
         console.log("Get advance limit error:", error);
 
         res.status(500).json({
             message: "Unable to get advance limit",
         });
+        return
     }
 };
 
@@ -197,12 +207,14 @@ export const requestAdvance = async (
             message: "Advance requested successfully",
             data: advance,
         });
+        return
     } catch (error) {
         console.log("Request advance error:", error);
 
         res.status(500).json({
             message: "Unable to request advance",
         });
+        return
     }
 };
 
@@ -241,12 +253,14 @@ export const getAdvanceHistory = async (
             message: "Advance history fetched successfully",
             data: advances,
         });
+        return
     } catch (error) {
         console.log("Get advance history error:", error);
 
         res.status(500).json({
             message: "Unable to get advance history",
         });
+        return
     }
 };
 
