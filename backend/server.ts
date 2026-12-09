@@ -1,103 +1,66 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-
 import sequelize from "./database/database";
-
-import User from "./src/models/user_model";
-import Deposit from "./src/models/deposit_model";
-import Advance from "./src/models/advance_model";
-
-import advanceRouter from "./src/routes/advance_route";
+import { User } from "./src/models/index_models";
+import indexRouter from "./src/routes/index_route";
 
 dotenv.config();
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: process.env.CLIENT_URL
+        ? process.env.CLIENT_URL.split(",").map((url) => url.trim())
+        : true
+}));
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.send("Advance Management API is running");
+    res.status(200).json({ message: "Advance Management API is running." });
 });
 
-app.use(advanceRouter);
+app.use("/api", indexRouter);
 
-// Insert sample data
-const seedData = async () => {
-  let user = await User.findOne({
-    where: {
-      id: 1,
-    },
-  });
+app.use((req, res) => {
+    res.status(404).json({ message: "The requested route was not found." });
+});
 
-  if (!user) {
-    user = await User.create({
-      id: 1,
-      name: "John",
-      subscription_active: true,
-    });
-  }
+const seedUsers = async (): Promise<void> => {
+    const users = [
+        { name: "User A", subscription_active: true },
+        { name: "User B", subscription_active: true }
+    ];
 
-  const depositCount = await Deposit.count({
-    where: {
-      user_id: user.id,
-    },
-  });
+    for (const userData of users) {
+        const existingUser = await User.findOne({
+            where: { name: userData.name }
+        });
 
-  if (depositCount === 0) {
-    await Deposit.bulkCreate([
-      {
-        user_id: user.id,
-        deposit_date: "2026-10-31",
-        description: "ACME PAYROLL",
-        amount: 1850,
-      },
-      {
-        user_id: user.id,
-        deposit_date: "2026-11-14",
-        description: "ACME PAYROLL",
-        amount: 1850,
-      },
-      {
-        user_id: user.id,
-        deposit_date: "2026-11-20",
-        description: "ZELLE",
-        amount: 200,
-      },
-      {
-        user_id: user.id,
-        deposit_date: "2026-11-28",
-        description: "ACME PAYROLL",
-        amount: 1850,
-      },
-    ]);
-
-    console.log("Sample deposits inserted");
-  }
+        if (!existingUser) {
+            await User.create(userData);
+        }
+    }
 };
 
-const startServer = async () => {
-  try {
-    await sequelize.authenticate();
+const startServer = async (): Promise<void> => {
+    try {
+        await sequelize.authenticate();
+        console.log("Database connected successfully.");
 
-    console.log("Database connected successfully");
+        await sequelize.sync({ alter: true });
+        console.log("Database tables synchronized.");
 
-    await sequelize.sync();
+        await seedUsers();
 
-    console.log("Database tables synchronized");
-
-    await seedData();
-
-    const PORT = Number(process.env.PORT) || 8080;
-
-    app.listen(PORT, "0.0.0.0", () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-
-  } catch (error) {
-    console.log("Server startup error:", error);
-  }
+        const port = Number(process.env.PORT) || 8080;
+        app.listen(port, "0.0.0.0", () => {
+            console.log(`Server running on port ${port}.`);
+        });
+    } catch (error) {
+        console.error("Server startup error:", error);
+        process.exit(1);
+    }
 };
 
 startServer();

@@ -1,41 +1,33 @@
-// import { Sequelize } from "sequelize";
-// import dotenv from "dotenv";
-
-// dotenv.config();
-
-// const sequelize = new Sequelize({
-//     host: process.env.DB_HOST,
-//     port: Number(process.env.DB_PORT),
-//     username: process.env.DB_USER,
-//     password: process.env.DB_PASSWORD,
-//     database: process.env.DB_NAME,
-//     dialect: "mysql",
-//     logging: false,
-// });
-
-// export default sequelize;
-
-// Cloud
 
 import { Sequelize } from "sequelize";
 import dotenv from "dotenv";
 
 dotenv.config();
 
-const sequelize = new Sequelize({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    username: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-    dialect: "mysql",
-    logging: false,
-    dialectOptions: {
-        ssl: {
-            minVersion: "TLSv1.2",
-            rejectUnauthorized: true,
+const sequelize = new Sequelize(
+    process.env.DB_NAME || "advance_management",
+    process.env.DB_USER || "root",
+    process.env.DB_PASSWORD || "",
+    {
+        host: process.env.DB_HOST || "localhost",
+        port: Number(process.env.DB_PORT) || 3306,
+        dialect: "mysql",
+        logging: false,
+        dialectOptions: process.env.DB_HOST
+            ? {
+                ssl: {
+                    minVersion: "TLSv1.2",
+                    rejectUnauthorized: true,
+                },
+            }
+            : {},
+        pool: {
+            max: 5,
+            min: 0,
+            acquire: 30000,
+            idle: 10000,
         },
-    },
-});
+    }
+);
 
 export default sequelize;

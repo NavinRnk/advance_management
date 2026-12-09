@@ -1,12 +1,15 @@
 import express from "express";
-import {getAdvanceLimit,requestAdvance,getAdvanceHistory} from "../controllers/advance_controller";
+import {
+    getAdvanceLimit,
+    getAdvanceHistory,
+    requestAdvance
+} from "../controllers/advance_controller";
 
 const advanceRouter = express.Router();
 
-advanceRouter.get("/api/users/:id/limit", getAdvanceLimit);
+advanceRouter.get("/:id/limit", getAdvanceLimit);
+advanceRouter.post("/:id/advances", requestAdvance);
+advanceRouter.get("/:id/advances", getAdvanceHistory);
 
-advanceRouter.post("/api/users/:id/advances", requestAdvance);
-
-advanceRouter.get("/api/users/:id/advances", getAdvanceHistory);
 
 export default advanceRouter;
